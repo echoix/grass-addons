@@ -46,7 +46,7 @@
 # %end
 # %option
 # % key: size
-# % type: integer
+# % type: string
 # % key_desc: moving window
 # % multiple: yes
 # % description: Size of processing window (odd number only)

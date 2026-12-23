@@ -62,7 +62,7 @@ def line_dataset(tmp_path_factory):
         gs.write_command(
             "v.in.ascii", input="-", output=lines_name, stdin=LINES, format="standard"
         )
-        gs.run_command("g.region", vector=lines_name, grow=0.1, res=0.01, flags="a")
+        gs.run_command("g.region", vector=lines_name, res=0.01, flags="a")
 
         x_name = "x"
         y_name = "y"

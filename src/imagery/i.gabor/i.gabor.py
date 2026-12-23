@@ -65,6 +65,7 @@
 # %option
 # % key: wavelength
 # % type: double
+# % multiple: yes
 # % required: no
 # % description: Wavelength of sinusoidal wave in pixels
 # % answer: 3

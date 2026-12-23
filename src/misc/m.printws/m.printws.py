@@ -82,7 +82,7 @@
 # %end
 # %option
 # % key: maintitlesize
-# % type: integer
+# % type: double
 # % description: Main title font size in layout units
 # % guisection: Titles
 # %end
@@ -94,7 +94,7 @@
 # %end
 # %option
 # % key: subtitlesize
-# % type: integer
+# % type: double
 # % description: Subtitle font size in layout units
 # % guisection: Titles
 # %end
@@ -118,7 +118,7 @@
 # %end
 # %option
 # % key: pssize
-# % type: integer
+# % type: double
 # % description: Postscript text font size in layout units
 # % guisection: Titles
 # %end
