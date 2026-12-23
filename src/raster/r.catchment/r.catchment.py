@@ -46,6 +46,7 @@
 # %option
 # % key: walk_coeff
 # % type: double
+# % key_desc: a,b,c,d
 # % description: Coefficients for walking energy formula parameters a,b,c,d
 # % answer: 0.72,6.0,1.9998,-1.9998
 # % required : no

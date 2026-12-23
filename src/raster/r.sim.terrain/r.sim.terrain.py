@@ -55,7 +55,7 @@ COPYRIGHT: (C) 2016 Brendan Harmon and the GRASS Development Team
 
 # %option
 # % key: rain_intensity
-# % type: integer
+# % type: double
 # % description: Rainfall intensity in mm/hr
 # % answer: 50
 # % multiple: no

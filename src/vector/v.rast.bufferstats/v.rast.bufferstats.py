@@ -95,6 +95,7 @@ To Dos:
 # %option
 # % key: percentile
 # % type: integer
+# % multiple: yes
 # % description: Percentile to calculate
 # % options: 0-100
 # % required : no

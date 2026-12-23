@@ -38,7 +38,7 @@
 # %end
 # %option
 # % key: alpha
-# % type: double
+# % type: string
 # % key_desc: alpha value for Renyi entropy
 # % description: Order of generalized entropy (> 0.0; undefined for 1.0)
 # % multiple: yes
@@ -46,7 +46,7 @@
 # %end
 # %option
 # % key: size
-# % type: integer
+# % type: string
 # % key_desc: moving window
 # % multiple: yes
 # % description: Size of processing window (odd number only)
