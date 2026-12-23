@@ -38,7 +38,7 @@
 # %end
 # %option
 # % key: alpha
-# % type: string
+# % type: double
 # % key_desc: alpha value for Renyi entropy
 # % description: Order of generalized entropy (> 0.0; undefined for 1.0)
 # % multiple: yes

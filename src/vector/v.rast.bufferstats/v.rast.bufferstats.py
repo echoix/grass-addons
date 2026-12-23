@@ -94,7 +94,7 @@ To Dos:
 
 # %option
 # % key: percentile
-# % type: integer
+# % type: double
 # % multiple: yes
 # % description: Percentile to calculate
 # % options: 0-100
@@ -329,7 +329,7 @@ def main():
     percentile = (
         None
         if options["percentile"] == ""
-        else map(float, options["percentile"].split(","))
+        else [float(p) for p in options["percentile"].split(",")]
     )
     column_prefix = tuple(options["column_prefix"].split(","))
     buffers = options["buffers"].split(",")
