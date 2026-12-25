@@ -35,7 +35,6 @@
 # % description: Name of table
 # % guisection: Connection
 # %end
-# %option
 # %flag
 # % key: p
 # % description: print tables
