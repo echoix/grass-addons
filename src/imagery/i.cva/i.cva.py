@@ -48,20 +48,20 @@
 # %end
 # %option
 # % key: custom_threshold
-# % description: Use a custom threshold
+# % label: Use a custom threshold
 # % guisection: Magnitude threshold
 # % type: double
 # % required: no
-# % descriptions: Insert numerical value for the threshold to perform the analysis
+# % description: Insert numerical value for the threshold to perform the analysis
 # % multiple: no
 # %end
 # %option
 # % key: stat_threshold
-# % description: Use a statystical parameter for the threshold (mean + N * standard deviation)
+# % label: Use a statystical parameter for the threshold (mean + N * standard deviation)
 # % guisection: Magnitude threshold
 # % type: double
 # % required: no
-# % descriptions: Insert the integer value for a multiple of standard deviation (to be summed to the mean of the magnitude values )
+# % description: Insert the integer value for a multiple of standard deviation (to be summed to the mean of the magnitude values)
 # % multiple: no
 # %end
 # %rules

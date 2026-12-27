@@ -268,7 +268,7 @@
 # %option G_OPT_F_OUTPUT
 # % key: fimp_file
 # % label: Save feature importances to csv
-# % descriptions: Name of file to save the permutation feature importance results
+# % description: Name of file to save the permutation feature importance results
 # % required: no
 # % guisection: Cross validation
 # %end
