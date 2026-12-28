@@ -190,7 +190,6 @@ PURPOSE:        Performing inter-satellite calibration on DMSP-OLS Nighttime
 # % type: string
 # % label: Calibration model
 # % description: Inter-satellite calibration model for average DMSP-OLS nighttime lights time series
-# % descriptions: Elvidge (2009 or 2014), Liu 2012, Wu 2013
 # % options: elvidge2009,elvidge2014,liu2012,wu2013
 # % required: yes
 # % answer: elvidge2014

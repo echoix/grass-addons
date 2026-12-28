@@ -119,7 +119,6 @@
 # % type: string
 # % label: Center cell value
 # % description: Center cell value of the High-Pass-Filter
-# % descriptions: Level of center value (low, mid, high)
 # % options: low,mid,high
 # % required: no
 # % answer: low
@@ -132,7 +131,6 @@
 # % type: string
 # % label: 2nd Pass center cell value
 # % description: Center cell value for the second High-Pass-Filter (use -2 flag)
-# % descriptions: Level of center value for second pass
 # % options: low,mid,high
 # % required: no
 # % answer: low
@@ -145,7 +143,6 @@
 # % type: string
 # % label: Modulation level
 # % description: Modulation level weighting the HPF image determining crispness
-# % descriptions: Levels of modulating factors
 # % options: min,mid,max
 # % required: no
 # % answer: mid
