@@ -619,7 +619,7 @@ int main(int argc, char *argv[])
         int *this;
 
         for (this = clusters[i].first_patch;
-             this < clusters[i].first_patch + clusters[i].count; this ++) {
+             this < clusters[i].first_patch + clusters[i].count; this++) {
             /* for each cell in the patch */
             int cell_index;
             int *other;

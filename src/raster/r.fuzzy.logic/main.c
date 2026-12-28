@@ -88,16 +88,16 @@ int main(int argc, char *argv[])
     output = par_output->answer;
 
     if (!strcmp(par_operation->answer, "AND"))
-        operator= _AND;
+        operator = _AND;
 
     else if (!strcmp(par_operation->answer, "OR"))
-        operator= _OR;
+        operator = _OR;
 
     else if (!strcmp(par_operation->answer, "NOT"))
-        operator= _NOT;
+        operator = _NOT;
 
     else if (!strcmp(par_operation->answer, "IMP"))
-        operator= _IMP;
+        operator = _IMP;
 
     if (!strcmp(par_family->answer, "Zadeh"))
         family = ZADEH;
@@ -112,13 +112,13 @@ int main(int argc, char *argv[])
     else if (!strcmp(par_family->answer, "Hamacher"))
         family = HAMACHER;
 
-    if (operator== _NOT && inputy)
+    if (operator == _NOT && inputy)
         G_warning("Negation is unary operation ymap is ignored");
 
-    if (operator!= _NOT && !inputy)
+    if (operator != _NOT && !inputy)
         G_fatal_error("For binary operation (AND, OR, IMP) ymap is required");
 
-    if (family == DRASTIC && operator== _IMP)
+    if (family == DRASTIC && operator == _IMP)
         G_fatal_error("implication is not available for <drastic> family");
 
     /* end of interface */

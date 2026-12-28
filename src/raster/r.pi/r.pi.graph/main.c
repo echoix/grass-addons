@@ -381,7 +381,7 @@ int main(int argc, char *argv[])
         /* for each patch in the cluster */
         int *this;
 
-        for (this = clusters[i]; this < clusters[i + 1]; this ++) {
+        for (this = clusters[i]; this < clusters[i + 1]; this++) {
             /* for each cell in the patch */
             Coords *cell;
             int *other;
