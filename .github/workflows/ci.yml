@@ -160,14 +160,20 @@ jobs:
             # r.estimap.recreation uses downloads data
             # over the network, so we skip it for CI.
             if [ "$addon" = "./raster/r.estimap.recreation" ]; then continue; fi
+            test_path="$PATH"
             if [ -f "$addon/requirements.txt" ]; then
+              # Install into a virtual environment on top of the shared packages,
+              # so that other addons and gunittest do not see the additions.
+              venv="$(mktemp -d)"
+              python -m venv --system-site-packages --without-pip "$venv"
+              test_path="$venv/bin:$PATH"
               # A failed installation fails the step, but does not end the loop.
-              pip install -r "$addon/requirements.txt" || status=1
+              PATH="$test_path" python -m pip install -r "$addon/requirements.txt" || status=1
             fi
             echo "::group::pytest $addon"
             # For increased isolation, run each addon in its own process.
             rc=0
-            pytest --verbose --color=yes -ra "$tests_dir" || rc=$?
+            PATH="$test_path" python -m pytest --verbose --color=yes -ra "$tests_dir" || rc=$?
             echo "::endgroup::"
             # rc 5 means no tests were collected; only other codes are failures.
             if [ "$rc" -ne 0 ] && [ "$rc" -ne 5 ]; then status=1; fi
