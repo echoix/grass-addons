@@ -118,6 +118,7 @@ jobs:
           pip install -r grass-addons/.github/workflows/extra_requirements.txt
 
       - name: Build addons
+        id: build-addons
         run: |
           cd grass-addons/src
           GRASS_INSTALL="$("$HOME/install/bin/grass" --config | sed -n '4{p;q}')"
@@ -138,13 +139,11 @@ jobs:
         run: |
           grass-addons/.github/workflows/install_r_packages.R
 
-      - name: Run tests
-        timeout-minutes: 45
-        run: |
-          cd grass-addons/src
-          ../.github/workflows/test.sh --config ../.gunittest.cfg
-
+      # The two test steps do not depend on each other, so each one runs whenever
+      # the addons were built, even when the other one failed. The shorter one
+      # goes first.
       - name: Run pytest tests
+        if: ${{ !cancelled() && steps.build-addons.outcome == 'success' }}
         timeout-minutes: 20
         run: |
           cd grass-addons/src
@@ -161,18 +160,32 @@ jobs:
             # r.estimap.recreation uses downloads data
             # over the network, so we skip it for CI.
             if [ "$addon" = "./raster/r.estimap.recreation" ]; then continue; fi
+            test_path="$PATH"
             if [ -f "$addon/requirements.txt" ]; then
-              pip install -r "$addon/requirements.txt"
+              # Install into a virtual environment on top of the shared packages,
+              # so that other addons and gunittest do not see the additions.
+              venv="$(mktemp -d)"
+              python -m venv --system-site-packages --without-pip "$venv"
+              test_path="$venv/bin:$PATH"
+              # A failed installation fails the step, but does not end the loop.
+              PATH="$test_path" python -m pip install -r "$addon/requirements.txt" || status=1
             fi
             echo "::group::pytest $addon"
             # For increased isolation, run each addon in its own process.
             rc=0
-            pytest --verbose --color=yes -ra "$tests_dir" || rc=$?
+            PATH="$test_path" python -m pytest --verbose --color=yes -ra "$tests_dir" || rc=$?
             echo "::endgroup::"
             # rc 5 means no tests were collected; only other codes are failures.
             if [ "$rc" -ne 0 ] && [ "$rc" -ne 5 ]; then status=1; fi
           done < <(find . -type d -name tests | sort)
           exit "$status"
+
+      - name: Run gunittest tests
+        if: ${{ !cancelled() && steps.build-addons.outcome == 'success' }}
+        timeout-minutes: 45
+        run: |
+          cd grass-addons/src
+          ../.github/workflows/test.sh --config ../.gunittest.cfg
 
       - name: Make HTML test report available
         if: ${{ always() }}
