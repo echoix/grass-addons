@@ -57,7 +57,7 @@ block_comment_end = "*/"
 [*.ipynb]
 end_of_line = lf
 
-[{*.py, *.pyi}]
+[{*.py,*.pyi}]
 charset = utf-8
 indent_style = space
 # TODO: To enable when files are fixed:
