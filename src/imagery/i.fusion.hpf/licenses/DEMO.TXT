@@ -5,7 +5,7 @@ END USER LICENSE AGREEMENT
 DigitalGlobe, Inc. ("DigitalGlobe") for a period of 90
 days grants the Demonstrator (the "End User") a limited,
 non-transferable, non-exclusive license to use the
-DigitalGlobe® products and authorized third party products,
+DigitalGlobeÂ® products and authorized third party products,
 collectively referred to as "Product" or "Products", and
 a limited right to develop Derived Works as defined below.
 DigitalGlobe and End User may be referred to hereinafter
@@ -42,7 +42,7 @@ Authorized User group.
 3. ATTRIBUTION.  End User agrees that any embodiment of the
 Products permitted under this License or any Derived Works
 will contain the following notice: "Includes material
-© DigitalGlobe, Inc. All rights reserved."
+Â© DigitalGlobe, Inc. All rights reserved."
 
 4. PROHIBITED USES.   The End User shall not:
 
