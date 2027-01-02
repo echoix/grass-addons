@@ -41,7 +41,7 @@ end_of_line = crlf
 
 
 [*.{c,h,cpp,hpp}]
-indent_size = 2
+indent_size = 4
 
 [{*.js,*.json,*.jsonc,*.json5,*.mjs,*.cjs}]
 indent_style = space
