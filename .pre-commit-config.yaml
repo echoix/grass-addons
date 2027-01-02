@@ -92,3 +92,4 @@ repos:
     rev: v4.1.0
     hooks:
       - id: editorconfig-checker
+        args: [--fix]
